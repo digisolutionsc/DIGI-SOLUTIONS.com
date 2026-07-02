@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGI SOLUTIONS</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  overflow:hidden;
+  background: radial-gradient(circle at top,#020617,#0b1220,#050816);
+  color:white;
+}
+
+/* fondo animado */
+.bg-glow{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at 20% 20%, rgba(34,197,94,0.15), transparent 40%),
+              radial-gradient(circle at 80% 30%, rgba(59,130,246,0.15), transparent 40%),
+              radial-gradient(circle at 50% 80%, rgba(16,185,129,0.1), transparent 50%);
+  animation: move 10s infinite alternate;
+  z-index:0;
+}
+
+@keyframes move{
+  from{transform:scale(1)}
+  to{transform:scale(1.2)}
+}
+
+/* partículas */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#22c55e;
+  border-radius:50%;
+  animation: float 8s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0)}
+  100%{transform:translateY(-10vh) scale(1)}
+}
+
+/* contenedor */
+.container{
+  position:relative;
+  z-index:2;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* título animado */
+.title{
+  font-size:45px;
+  font-weight:bold;
+  letter-spacing:3px;
+  background: linear-gradient(90deg,#22c55e,#38bdf8,#22c55e);
+  background-size:300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: shine 4s linear infinite;
+  text-shadow:0 0 20px rgba(34,197,94,0.3);
+}
+
+@keyframes shine{
+  0%{background-position:0%}
+  100%{background-position:300%}
+}
+
+/* subtítulo */
+.subtitle{
+  margin-top:10px;
+  opacity:0.8;
+  font-size:14px;
+}
+
+/* botón principal */
+.btn{
+  margin-top:25px;
+  padding:15px 30px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  background: linear-gradient(90deg,#22c55e,#16a34a);
+  color:black;
+  box-shadow:0 0 20px rgba(34,197,94,0.5);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px rgba(34,197,94,0.8);
+}
+
+/* sellos de seguridad flotantes */
+.tag{
+  position:absolute;
+  font-size:12px;
+  padding:8px 12px;
+  border-radius:20px;
+  background:rgba(34,197,94,0.15);
+  border:1px solid rgba(34,197,94,0.3);
+  animation: drift 10s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes drift{
+  0%{transform:translateY(100vh) rotate(0deg)}
+  100%{transform:translateY(-10vh) rotate(360deg)}
+}
+
+/* emojis flotantes tipo “vida digital” */
+.icon{
+  position:absolute;
+  font-size:20px;
+  animation: floatIcon 6s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes floatIcon{
+  0%{transform:translateY(100vh) scale(0)}
+  100%{transform:translateY(-10vh) scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="container">
+
+  <div class="title">DIGI SOLUTIONS</div>
+  <div class="subtitle">Plataforma segura de intercambio digital USDT • velocidad • control • confianza</div>
+
+  <button class="btn" onclick="go()">Acceder a la plataforma</button>
+
+</div>
+
+<script>
+// redirección
+function go(){
+  window.location.href="https://digisolutionsc.github.io/DIGI-SOLUTIONS/";
+}
+
+/* partículas */
+for(let i=0;i<25;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(4+Math.random()*6)+"s";
+  document.body.appendChild(p);
+}
+
+/* tags flotantes */
+const tags=["SEGURIDAD","BEP20","USDT","BLOCKCHAIN","ENCRIPTADO","VERIFICADO"];
+for(let i=0;i<12;i++){
+  let t=document.createElement("div");
+  t.className="tag";
+  t.innerText=tags[Math.floor(Math.random()*tags.length)];
+  t.style.left=Math.random()*100+"vw";
+  t.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(t);
+}
+
+/* iconos flotantes */
+const icons=["🔐","💱","💎","⚡","🧠","📊"];
+for(let i=0;i<15;i++){
+  let ic=document.createElement("div");
+  ic.className="icon";
+  ic.innerText=icons[Math.floor(Math.random()*icons.length)];
+  ic.style.left=Math.random()*100+"vw";
+  ic.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(ic);
+}
+</script>
+
+</body>
+</html>
